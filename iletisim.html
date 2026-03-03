@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim – Kişisel Web Sayfası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a2e;
+      --cream: #f5f0e8;
+      --accent: #c8703a;
+      --muted: #7a7a8a;
+      --border: #e0d8cc;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 260px;
+      min-height: 100vh;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px;
+      position: fixed;
+      top: 0; left: 0;
+      animation: slideInLeft 0.7s ease both;
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-100%); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+
+    .avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #e8a87c);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: white;
+      margin-bottom: 20px;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200,112,58,0.4); }
+      50%       { box-shadow: 0 0 0 12px rgba(200,112,58,0); }
+    }
+
+    .sidebar h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; text-align: center; color: #f5f0e8; margin-bottom: 6px; }
+    .sidebar .dept { font-size: 0.72rem; color: #aaa; text-align: center; margin-bottom: 40px; line-height: 1.5; }
+
+    nav { width: 100%; }
+    nav a {
+      display: block; color: #ccc; text-decoration: none;
+      padding: 12px 16px; border-radius: 8px;
+      font-size: 0.9rem; letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s, padding-left 0.2s;
+      margin-bottom: 4px;
+    }
+    nav a:hover, nav a.active { background: rgba(200,112,58,0.15); color: var(--accent); padding-left: 22px; }
+
+    .main {
+      margin-left: 260px;
+      flex: 1;
+      padding: 60px 64px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-label {
+      font-size: 0.75rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; line-height: 1.15; margin-bottom: 28px;
+    }
+
+    .divider {
+      width: 60px; height: 3px;
+      background: var(--accent); margin-bottom: 40px;
+      animation: expandWidth 1s 0.8s ease both;
+    }
+    @keyframes expandWidth { from { width: 0; } to { width: 60px; } }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Contact Info */
+    .contact-info p {
+      font-size: 1rem;
+      color: #3a3a4a;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .contact-item:nth-child(1) { animation-delay: 0.4s; }
+    .contact-item:nth-child(2) { animation-delay: 0.5s; }
+    .contact-item:nth-child(3) { animation-delay: 0.6s; }
+    .contact-item:nth-child(4) { animation-delay: 0.7s; }
+
+    .contact-item:hover {
+      transform: translateX(6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-color: var(--accent);
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--accent), #e8a87c);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text { flex: 1; }
+    .contact-text .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 2px; }
+    .contact-text .value { font-size: 0.92rem; font-weight: 500; }
+
+    /* Form */
+    .form-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; margin-bottom: 24px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,112,58,0.15);
+    }
+    .form-group textarea { height: 130px; resize: vertical; }
+
+    .btn-send {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-send::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+      z-index: 0;
+    }
+    .btn-send:hover::after { transform: scaleX(1); }
+    .btn-send span { position: relative; z-index: 1; }
+    .btn-send:hover { transform: translateY(-2px); }
+
+    /* Shimmer animation for form area */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      color: #166534;
+      font-size: 0.88rem;
+      animation: fadeUp 0.4s ease;
+    }
+    .success-msg.show { display: block; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="avatar">Y</div>
+  <h2>Yunus BALLI</h2>
+  <p class="dept">Bilgisayar Mühendisliği<br>Konya Teknik Üniversitesi</p>
+  <nav>
+    <a href="index.html">👤 Hakkımda</a>
+    <a href="hobilerim.html">🌍 Hobilerim</a>
+    <a href="iletisim.html" class="active">✉️ İletişim</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <p class="page-label">Kişisel Web Sayfası</p>
+  <h1>İletişim</h1>
+  <div class="divider"></div>
+
+  <div class="content-grid">
+    <div class="contact-info">
+      <p>Benimle iletişime geçmek isterseniz aşağıdaki kanallar üzerinden ulaşabilirsiniz.</p>
+      <div class="contact-items">
+        <a href="mailto:yunus.balli@csb.gov.tr" class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-text">
+            <div class="label">E-posta</div>
+            <div class="value">yunus.balli@csb.gov.tr</div>
+          </div>
+        </a>
+        <a href="https://github.com/97yunus97" target="_blank" class="contact-item">
+          <div class="contact-icon">🐙</div>
+          <div class="contact-text">
+            <div class="label">GitHub</div>
+            <div class="value">github.com/97yunus97</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/yunus-ball%C4%B1-b06b71136/" target="_blank" class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div class="contact-text">
+            <div class="label">LinkedIn</div>
+            <div class="value">linkedin.com/in/yunus-ballı</div>
+          </div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <div class="label">Konum</div>
+            <div class="value">Ankara, Türkiye</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2>Mesaj Gönder</h2>
+      <div class="form-group">
+        <label>Adınız</label>
+        <input type="text" id="name" placeholder="Adınızı girin">
+      </div>
+      <div class="form-group">
+        <label>E-posta Adresiniz</label>
+        <input type="email" id="email" placeholder="ornek@email.com">
+      </div>
+      <div class="form-group">
+        <label>Mesajınız</label>
+        <textarea id="msg" placeholder="Mesajınızı buraya yazın..."></textarea>
+      </div>
+      <button class="btn-send" onclick="sendMsg()">
+        <span>✉ Gönder</span>
+      </button>
+      <div class="success-msg" id="success">
+        ✅ Mesajınız alındı! En kısa sürede dönüş yapacağım.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  function sendMsg() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('msg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Lütfen tüm alanları doldurun.');
+      return;
+    }
+    const s = document.getElementById('success');
+    s.classList.add('show');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('msg').value = '';
+    setTimeout(() => s.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
